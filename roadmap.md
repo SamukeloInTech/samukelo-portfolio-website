@@ -1,6 +1,6 @@
 - [x] Review portfolio brief; keep the recruiter chat to one unsaved conversation.
 - [x] Build portfolio content and apply the dark-teal visual design.
-- [ ] Use the uploaded headshot in the circular hero portrait.
+- [ ] Use the uploaded headshot from `/profile-photo.jpeg` in the public folder for Vercel compatibility.
 - [ ] Save the uploaded résumé as `public/SAMUKELO_CELE_RESUME.pdf` and link its download button.
 - [ ] Confirm the hero and contact email links open `mailto:samkeloacele@gmail.com`.
 - [ ] Connect the recruiter chat to Lovable AI with the résumé-grounded prompt; do not save messages.

@@ -31,7 +31,6 @@ import {
   SiSelenium,
 } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import headshotAsset from "@/assets/samukelo-headshot.asset.json";
 import { RecruiterChat } from "@/components/recruiter-chat";
 
 const emailAddress = "samkeloacele@gmail.com";
@@ -248,7 +247,7 @@ function Portfolio() {
           <div className="art-orbit orbit-one" />
           <div className="art-orbit orbit-two" />
           <div className="portrait-placeholder">
-            <img className="portrait-image" src={headshotAsset.url} alt="Portrait of Samukelo Cele" />
+            <img className="portrait-image" src="/profile-photo.jpeg" alt="Portrait of Samukelo Cele" />
             <span className="portrait-availability"><span /> AVAILABLE FOR WORK</span>
           </div>
           <span className="art-plus plus-top">+</span>
