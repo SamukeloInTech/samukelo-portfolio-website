@@ -34,7 +34,7 @@ export function RecruiterChat() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const previousStatus = useRef("ready");
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
-  const { messages, sendMessage, status, stop } = useChat({
+  const { messages, sendMessage, setMessages, status, stop } = useChat({
     transport,
     onError: (error) => setChatError(error.message || "The assistant couldn't respond. Please try again later."),
     onFinish: ({ message, isError }) => {
@@ -64,6 +64,14 @@ export function RecruiterChat() {
     void sendMessage({ text });
   }
 
+  function closeChat() {
+    if (isBusy) stop();
+    setMessages([]);
+    setInput("");
+    setChatError("");
+    setIsOpen(false);
+  }
+
   return (
     <div className="recruiter-chat">
       <section
@@ -72,7 +80,7 @@ export function RecruiterChat() {
         className="recruiter-chat-panel"
         data-open={isOpen}
         onKeyDown={(event) => {
-          if (event.key === "Escape") setIsOpen(false);
+          if (event.key === "Escape") closeChat();
         }}
         role="dialog"
       >
@@ -85,7 +93,7 @@ export function RecruiterChat() {
           <Button
             aria-label="Close chat"
             className="recruiter-chat-close"
-            onClick={() => setIsOpen(false)}
+            onClick={closeChat}
             size="icon"
             type="button"
             variant="ghost"
@@ -161,7 +169,10 @@ export function RecruiterChat() {
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close recruiter chat" : "Open recruiter chat"}
         className="recruiter-chat-trigger"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => {
+          if (isOpen) closeChat();
+          else setIsOpen(true);
+        }}
         size="icon"
         title={isOpen ? "Close recruiter chat" : "Open recruiter chat"}
         type="button"
